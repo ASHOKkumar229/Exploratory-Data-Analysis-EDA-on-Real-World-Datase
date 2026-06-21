@@ -1,0 +1,223 @@
+--- Loading dataset from customer_data.csv ---
+Dataset successfully loaded. Shape: 14606 rows, 44 columns.
+
+### 1. Dataset Overview
+- **Total Records**: 14606
+- **Total Features**: 44
+- **Numerical Features (36)**: ['cons_12m', 'cons_gas_12m', 'cons_last_month', 'forecast_cons_12m', 'forecast_cons_year', 'forecast_discount_energy', 'forecast_meter_rent_12m', 'forecast_price_energy_off_peak', 'forecast_price_energy_peak', 'forecast_price_pow_off_peak', 'imp_cons', 'margin_gross_pow_ele', 'margin_net_pow_ele', 'nb_prod_act', 'net_margin', 'num_years_antig', 'pow_max', 'var_year_price_off_peak_var', 'var_year_price_peak_var', 'var_year_price_mid_peak_var', 'var_year_price_off_peak_fix', 'var_year_price_peak_fix', 'var_year_price_mid_peak_fix', 'var_year_price_off_peak', 'var_year_price_peak', 'var_year_price_mid_peak', 'var_6m_price_off_peak_var', 'var_6m_price_peak_var', 'var_6m_price_mid_peak_var', 'var_6m_price_off_peak_fix', 'var_6m_price_peak_fix', 'var_6m_price_mid_peak_fix', 'var_6m_price_off_peak', 'var_6m_price_peak', 'var_6m_price_mid_peak', 'churn']
+- **Categorical/Date Features (8)**: ['id', 'channel_sales', 'date_activ', 'date_end', 'date_modif_prod', 'date_renewal', 'has_gas', 'origin_up']
+
+#### Feature Datatypes and Distinct Values Summary
+| Feature                        | DataType   |   Non-Null Count |   Null Count |   Distinct Values |
+|:-------------------------------|:-----------|-----------------:|-------------:|------------------:|
+| id                             | object     |            14606 |            0 |             14606 |
+| channel_sales                  | object     |            14606 |            0 |                 8 |
+| cons_12m                       | int64      |            14606 |            0 |             11065 |
+| cons_gas_12m                   | int64      |            14606 |            0 |              2112 |
+| cons_last_month                | int64      |            14606 |            0 |              4751 |
+| date_activ                     | object     |            14606 |            0 |              1796 |
+| date_end                       | object     |            14606 |            0 |               368 |
+| date_modif_prod                | object     |            14606 |            0 |              2129 |
+| date_renewal                   | object     |            14606 |            0 |               386 |
+| forecast_cons_12m              | float64    |            14606 |            0 |             13993 |
+| forecast_cons_year             | int64      |            14606 |            0 |              4218 |
+| forecast_discount_energy       | float64    |            14606 |            0 |                12 |
+| forecast_meter_rent_12m        | float64    |            14606 |            0 |              3528 |
+| forecast_price_energy_off_peak | float64    |            14606 |            0 |               516 |
+| forecast_price_energy_peak     | float64    |            14606 |            0 |               329 |
+| forecast_price_pow_off_peak    | float64    |            14606 |            0 |                41 |
+| has_gas                        | object     |            14606 |            0 |                 2 |
+| imp_cons                       | float64    |            14606 |            0 |              7752 |
+| margin_gross_pow_ele           | float64    |            14606 |            0 |              2391 |
+| margin_net_pow_ele             | float64    |            14606 |            0 |              2391 |
+| nb_prod_act                    | int64      |            14606 |            0 |                10 |
+| net_margin                     | float64    |            14606 |            0 |             11965 |
+| num_years_antig                | int64      |            14606 |            0 |                13 |
+| origin_up                      | object     |            14606 |            0 |                 6 |
+| pow_max                        | float64    |            14606 |            0 |               698 |
+| var_year_price_off_peak_var    | float64    |            14606 |            0 |              4672 |
+| var_year_price_peak_var        | float64    |            14606 |            0 |              2694 |
+| var_year_price_mid_peak_var    | float64    |            14606 |            0 |              1893 |
+| var_year_price_off_peak_fix    | float64    |            14606 |            0 |               885 |
+| var_year_price_peak_fix        | float64    |            14606 |            0 |               379 |
+| var_year_price_mid_peak_fix    | float64    |            14606 |            0 |               374 |
+| var_year_price_off_peak        | float64    |            14606 |            0 |              5765 |
+| var_year_price_peak            | float64    |            14606 |            0 |              2936 |
+| var_year_price_mid_peak        | float64    |            14606 |            0 |              2145 |
+| var_6m_price_off_peak_var      | float64    |            14606 |            0 |              2401 |
+| var_6m_price_peak_var          | float64    |            14606 |            0 |              1412 |
+| var_6m_price_mid_peak_var      | float64    |            14606 |            0 |               873 |
+| var_6m_price_off_peak_fix      | float64    |            14606 |            0 |               257 |
+| var_6m_price_peak_fix          | float64    |            14606 |            0 |               110 |
+| var_6m_price_mid_peak_fix      | float64    |            14606 |            0 |               105 |
+| var_6m_price_off_peak          | float64    |            14606 |            0 |              2572 |
+| var_6m_price_peak              | float64    |            14606 |            0 |              1497 |
+| var_6m_price_mid_peak          | float64    |            14606 |            0 |               956 |
+| churn                          | int64      |            14606 |            0 |                 2 |
+
+
+### 2. Data Quality Assessment
+#### Missing Values Details
+No missing values detected in any feature!
+
+- **Duplicate Records**: 0 (0.00%)
+
+#### Business Rule/Consistency Checks
+- Negative electricity consumption (cons_12m < 0): 0 instances
+- Negative gas consumption (cons_gas_12m < 0): 0 instances
+- Negative last month consumption (cons_last_month < 0): 0 instances
+- Negative net margin (net_margin < 0): 0 instances
+- Contracts where activation date is after end date: 0 instances
+
+
+### 3. Statistical Analysis
+#### Summary Descriptive Statistics
+|                                |   count |             mean |          median |         mode |              std |         variance |   min |            25% |             50% |             75% |              max |
+|:-------------------------------|--------:|-----------------:|----------------:|-------------:|-----------------:|-----------------:|------:|---------------:|----------------:|----------------:|-----------------:|
+| cons_12m                       |   14606 | 159220           | 14115.5         |  0           | 573465           |      3.28862e+11 |   0   | 5674.75        | 14115.5         | 40763.8         |      6.2071e+06  |
+| cons_gas_12m                   |   14606 |  28092.4         |     0           |  0           | 162973           |      2.65602e+10 |   0   |    0           |     0           |     0           |      4.15459e+06 |
+| cons_last_month                |   14606 |  16090.3         |   792.5         |  0           |  64364.2         |      4.14275e+09 |   0   |    0           |   792.5         |  3383           | 771203           |
+| forecast_cons_12m              |   14606 |   1868.61        |  1112.88        |  0           |   2387.57        |      5.7005e+06  |   0   |  494.995       |  1112.88        |  2401.79        |  82902.8         |
+| forecast_cons_year             |   14606 |   1399.76        |   314           |  0           |   3247.79        |      1.05481e+07 |   0   |    0           |   314           |  1745.75        | 175375           |
+| forecast_discount_energy       |   14606 |      0.966726    |     0           |  0           |      5.10829     |     26.0946      |   0   |    0           |     0           |     0           |     30           |
+| forecast_meter_rent_12m        |   14606 |     63.0869      |    18.795       |  0           |     66.1658      |   4377.91        |   0   |   16.18        |    18.795       |   131.03        |    599.31        |
+| forecast_price_energy_off_peak |   14606 |      0.137283    |     0.143166    |  0.145711    |      0.0246229   |      0.000606285 |   0   |    0.11634     |     0.143166    |     0.146348    |      0.273963    |
+| forecast_price_energy_peak     |   14606 |      0.0504908   |     0.084138    |  0           |      0.0490365   |      0.00240458  |   0   |    0           |     0.084138    |     0.098837    |      0.195975    |
+| forecast_price_pow_off_peak    |   14606 |     43.1301      |    44.3114      | 44.3114      |      4.48599     |     20.1241      |   0   |   40.6067      |    44.3114      |    44.3114      |     59.2664      |
+| imp_cons                       |   14606 |    152.787       |    37.395       |  0           |    341.369       | 116533           |   0   |    0           |    37.395       |   193.98        |  15042.8         |
+| margin_gross_pow_ele           |   14606 |     24.5651      |    21.64        | 26.04        |     20.2312      |    409.3         |   0   |   14.28        |    21.64        |    29.88        |    374.64        |
+| margin_net_pow_ele             |   14606 |     24.5625      |    21.64        | 26.04        |     20.2303      |    409.264       |   0   |   14.28        |    21.64        |    29.88        |    374.64        |
+| nb_prod_act                    |   14606 |      1.29235     |     1           |  1           |      0.709774    |      0.503778    |   1   |    1           |     1           |     1           |     32           |
+| net_margin                     |   14606 |    189.265       |   112.53        |  0           |    311.798       |  97218.1         |   0   |   50.7125      |   112.53        |   243.097       |  24570.7         |
+| num_years_antig                |   14606 |      4.99781     |     5           |  6           |      1.61175     |      2.59774     |   1   |    4           |     5           |     6           |     13           |
+| pow_max                        |   14606 |     18.1351      |    13.856       | 13.2         |     13.5347      |    183.189       |   3.3 |   12.5         |    13.856       |    19.1725      |    320           |
+| var_year_price_off_peak_var    |   14606 |      4.12576e-05 |     8.92506e-06 |  5.36669e-06 |      0.000218821 |      4.78827e-08 |   0   |    4.63361e-06 |     8.92506e-06 |     1.80027e-05 |      0.00475799  |
+| var_year_price_peak_var        |   14606 |      4.46508e-05 |     9.42302e-07 |  0           |      0.0002138   |      4.57102e-08 |   0   |    0           |     9.42302e-07 |     4.39576e-06 |      0.00484772  |
+| var_year_price_mid_peak_var    |   14606 |      2.08495e-05 |     0           |  0           |      0.00012748  |      1.62511e-08 |   0   |    0           |     0           |     7.16995e-07 |      0.00261094  |
+| var_year_price_off_peak_fix    |   14606 |      0.689544    |     0.00646476  |  0           |     11.0143      |    121.315       |   0   |    3.43636e-12 |     0.00646476  |     0.00838023  |    344.565       |
+| var_year_price_peak_fix        |   14606 |      2.12402     |     0           |  0           |     13.5687      |    184.109       |   0   |    0           |     0           |     0.00144776  |    271.162       |
+| var_year_price_mid_peak_fix    |   14606 |      0.885974    |     0           |  0           |      5.69819     |     32.4694      |   0   |    0           |     0           |     0.00064343  |     74.7611      |
+| var_year_price_off_peak        |   14606 |      0.689585    |     0.00646967  |  0.00403725  |     11.0144      |    121.317       |   0   |    2.66415e-05 |     0.00646967  |     0.00838443  |    344.569       |
+| var_year_price_peak            |   14606 |      2.12407     |     9.42302e-07 |  0           |     13.5688      |    184.111       |   0   |    0           |     9.42302e-07 |     0.00145201  |    271.163       |
+| var_year_price_mid_peak        |   14606 |      0.885995    |     0           |  0           |      5.69831     |     32.4708      |   0   |    0           |     0           |     0.000645296 |     74.7638      |
+| var_6m_price_off_peak_var      |   14606 |      2.49474e-05 |     4.35146e-06 |  3.31824e-06 |      0.000204107 |      4.16599e-08 |   0   |    3.31824e-06 |     4.35146e-06 |     1.11003e-05 |      0.005543    |
+| var_6m_price_peak_var          |   14606 |      3.30426e-05 |     9.45015e-08 |  0           |      0.000223179 |      4.98089e-08 |   0   |    0           |     9.45015e-08 |     2.89676e-06 |      0.0047912   |
+| var_6m_price_mid_peak_var      |   14606 |      1.40602e-05 |     0           |  0           |      0.000127317 |      1.62096e-08 |   0   |    0           |     0           |     4.86e-10    |      0.00241529  |
+| var_6m_price_off_peak_fix      |   14606 |      0.92281     |     0           |  0           |     18.2183      |    331.906       |   0   |    0           |     0           |     0.0079621   |    525.989       |
+| var_6m_price_peak_fix          |   14606 |      1.46025     |     0           |  0           |     13.76        |    189.338       |   0   |    0           |     0           |     0           |    399.471       |
+| var_6m_price_mid_peak_fix      |   14606 |      0.634413    |     0           |  0           |      5.89535     |     34.7551      |   0   |    0           |     0           |     0           |     80.876       |
+| var_6m_price_off_peak          |   14606 |      0.922835    |     1.11003e-05 |  3.31824e-06 |     18.2185      |    331.912       |   0   |    3.56973e-06 |     1.11003e-05 |     0.00797266  |    525.994       |
+| var_6m_price_peak              |   14606 |      1.46028     |     9.45015e-08 |  0           |     13.7601      |    189.34        |   0   |    0           |     9.45015e-08 |     2.89676e-06 |    399.473       |
+| var_6m_price_mid_peak          |   14606 |      0.634428    |     0           |  0           |      5.89547     |     34.7566      |   0   |    0           |     0           |     4.86e-10    |     80.8776      |
+| churn                          |   14606 |      0.0971519   |     0           |  0           |      0.296175    |      0.0877194   |   0   |    0           |     0           |     0           |      1           |
+
+
+### 4. Univariate Analysis
+#### Skewness and Kurtosis of Key Numerical Features
+| Feature                 |   Skewness |   Kurtosis | Distribution Shape          |
+|:------------------------|-----------:|-----------:|:----------------------------|
+| cons_12m                |    5.99731 |   42.6898  | Highly Skewed (> 1 or < -1) |
+| cons_gas_12m            |    9.59753 |  126.334   | Highly Skewed (> 1 or < -1) |
+| cons_last_month         |    6.39141 |   47.763   | Highly Skewed (> 1 or < -1) |
+| forecast_cons_12m       |    7.15585 |  147.427   | Highly Skewed (> 1 or < -1) |
+| forecast_meter_rent_12m |    1.50515 |    4.49152 | Highly Skewed (> 1 or < -1) |
+| net_margin              |   36.5695  | 2642.97    | Highly Skewed (> 1 or < -1) |
+| pow_max                 |    5.78678 |   59.2026  | Highly Skewed (> 1 or < -1) |
+| num_years_antig         |    1.44621 |    4.07815 | Highly Skewed (> 1 or < -1) |
+
+
+#### Categorical Variable Distributions
+
+##### Distribution of channel_sales
+| Category                         |   Count |   Percentage (%) |
+|:---------------------------------|--------:|-----------------:|
+| foosdfpfkusacimwkcsosbicdxkicaua |    6754 |       46.2413    |
+| MISSING                          |    3725 |       25.5032    |
+| lmkebamcaaclubfxadlmueccxoimlema |    1843 |       12.6181    |
+| usilxuppasemubllopkaafesmlibmsdf |    1375 |        9.41394   |
+| ewpakwlliwisiwduibdlfmalxowmwpci |     893 |        6.11393   |
+| sddiedcslfslkckwlfkdpoeeailfpeds |      11 |        0.0753115 |
+| epumfxlbckeskwekxbiuasklxalciiuu |       3 |        0.0205395 |
+| fixdbufsefwooaasfcxdxadsiekoceaa |       2 |        0.013693  |
+
+##### Distribution of origin_up
+| Category                         |   Count |   Percentage (%) |
+|:---------------------------------|--------:|-----------------:|
+| lxidpiddsbxsbosboudacockeimpuepw |    7097 |       48.5896    |
+| kamkkxfxxuwbdslkwifmmcsiusiuosws |    4294 |       29.3989    |
+| ldkssxwpmemidmecebumciepifcamkci |    3148 |       21.5528    |
+| MISSING                          |      64 |        0.438176  |
+| usapbepcfoloekilkwsdiboslwaxobdp |       2 |        0.013693  |
+| ewxeelcelemmiwuafmddpobolfuxioce |       1 |        0.0068465 |
+
+##### Distribution of has_gas
+| Category   |   Count |   Percentage (%) |
+|:-----------|--------:|-----------------:|
+| f          |   11955 |          81.8499 |
+| t          |    2651 |          18.1501 |
+
+
+### 5. Outliers Detection Summary
+| Feature                 |   IQR Lower Bound |   IQR Upper Bound |   IQR Outlier Count |   IQR Outlier % |   Z-Score Outlier Count (Z > 3) |   Z-Score Outlier % |
+|:------------------------|------------------:|------------------:|--------------------:|----------------:|--------------------------------:|--------------------:|
+| cons_12m                |      -46958.8     |        93397.2    |                2084 |        14.2681  |                             345 |            2.36204  |
+| cons_gas_12m            |           0       |            0      |                2612 |        17.8831  |                             248 |            1.69793  |
+| cons_last_month         |       -5074.5     |         8457.5    |                2051 |        14.0422  |                             336 |            2.30042  |
+| forecast_cons_12m       |       -2365.2     |         5261.98   |                1054 |         7.21621 |                             167 |            1.14337  |
+| forecast_meter_rent_12m |        -156.095   |          303.305  |                 152 |         1.04067 |                             162 |            1.10913  |
+| net_margin              |        -237.865   |          531.675  |                1022 |         6.99712 |                              76 |            0.520334 |
+| pow_max                 |           2.49125 |           29.1812 |                1535 |        10.5094  |                             302 |            2.06764  |
+| num_years_antig         |           1       |            9      |                 389 |         2.66329 |                             389 |            2.66329  |
+
+
+### 6. Correlation Analysis with Churn
+#### Correlation coefficients (r) with the target variable (churn):
+| Feature                        |   Correlation with Churn (r) | Relationship Type           |
+|:-------------------------------|-----------------------------:|:----------------------------|
+| churn                          |                   1          | Strong Positive (>0.5)      |
+| margin_net_pow_ele             |                   0.0957716  | Weak Positive (0.0 to 0.2)  |
+| margin_gross_pow_ele           |                   0.0957252  | Weak Positive (0.0 to 0.2)  |
+| forecast_meter_rent_12m        |                   0.0442448  | Weak Positive (0.0 to 0.2)  |
+| net_margin                     |                   0.0411346  | Weak Positive (0.0 to 0.2)  |
+| pow_max                        |                   0.0303618  | Weak Positive (0.0 to 0.2)  |
+| forecast_price_energy_peak     |                   0.0293151  | Weak Positive (0.0 to 0.2)  |
+| var_year_price_off_peak_var    |                   0.0286461  | Weak Positive (0.0 to 0.2)  |
+| var_6m_price_off_peak_var      |                   0.0196282  | Weak Positive (0.0 to 0.2)  |
+| var_year_price_off_peak        |                   0.0189303  | Weak Positive (0.0 to 0.2)  |
+| var_year_price_off_peak_fix    |                   0.0189299  | Weak Positive (0.0 to 0.2)  |
+| forecast_discount_energy       |                   0.017026   | Weak Positive (0.0 to 0.2)  |
+| forecast_price_pow_off_peak    |                   0.014778   | Weak Positive (0.0 to 0.2)  |
+| var_year_price_peak_fix        |                   0.0146738  | Weak Positive (0.0 to 0.2)  |
+| var_year_price_peak            |                   0.0146738  | Weak Positive (0.0 to 0.2)  |
+| var_6m_price_peak              |                   0.0135208  | Weak Positive (0.0 to 0.2)  |
+| var_6m_price_peak_fix          |                   0.0135207  | Weak Positive (0.0 to 0.2)  |
+| forecast_cons_12m              |                   0.0129492  | Weak Positive (0.0 to 0.2)  |
+| var_6m_price_off_peak          |                   0.0118912  | Weak Positive (0.0 to 0.2)  |
+| var_6m_price_off_peak_fix      |                   0.0118911  | Weak Positive (0.0 to 0.2)  |
+| var_year_price_mid_peak_var    |                   0.0104148  | Weak Positive (0.0 to 0.2)  |
+| var_6m_price_mid_peak_var      |                   0.010223   | Weak Positive (0.0 to 0.2)  |
+| var_6m_price_peak_var          |                   0.00799088 | Weak Positive (0.0 to 0.2)  |
+| var_year_price_mid_peak        |                   0.00795605 | Weak Positive (0.0 to 0.2)  |
+| var_year_price_mid_peak_fix    |                   0.00795599 | Weak Positive (0.0 to 0.2)  |
+| var_year_price_peak_var        |                   0.00627366 | Weak Positive (0.0 to 0.2)  |
+| var_6m_price_mid_peak          |                   0.00544624 | Weak Positive (0.0 to 0.2)  |
+| var_6m_price_mid_peak_fix      |                   0.00544613 | Weak Positive (0.0 to 0.2)  |
+| imp_cons                       |                  -0.00158326 | Weak Negative (-0.2 to 0.0) |
+| forecast_cons_year             |                  -0.00255757 | Weak Negative (-0.2 to 0.0) |
+| forecast_price_energy_off_peak |                  -0.0108371  | Weak Negative (-0.2 to 0.0) |
+| nb_prod_act                    |                  -0.01493    | Weak Negative (-0.2 to 0.0) |
+| cons_gas_12m                   |                  -0.0379567  | Weak Negative (-0.2 to 0.0) |
+| cons_last_month                |                  -0.0452843  | Weak Negative (-0.2 to 0.0) |
+| cons_12m                       |                  -0.0459678  | Weak Negative (-0.2 to 0.0) |
+| num_years_antig                |                  -0.0741399  | Weak Negative (-0.2 to 0.0) |
+
+
+### 7. Generating Visualizations...
+- Saved: plots/churn_distribution.png
+- Saved: plots/channel_sales_distribution.png
+- Saved: plots/numerical_distributions.png
+- Saved: plots/key_features_boxplots.png
+- Saved: plots/correlation_heatmap.png
+- Saved: plots/consumption_vs_margin_scatter.png
+All visualizations successfully created in the 'plots/' directory.
+
